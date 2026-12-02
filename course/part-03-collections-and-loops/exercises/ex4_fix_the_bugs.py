@@ -18,7 +18,8 @@ def last_status(status_codes):
 
     last_status([200, 404, 500])  ->  500
     """
-    return status_codes[len(status_codes)]
+    #return status_codes[len(status_codes)]
+    return status_codes[-1]
 
 
 def assignee_of(ticket):
@@ -27,8 +28,11 @@ def assignee_of(ticket):
     assignee_of({"id": 1, "assignee": "Maria"})  ->  "Maria"
     assignee_of({"id": 2})                       ->  "Unassigned"
     """
-    return ticket["assignee"]
-
+    if "assignee" in ticket:
+        return ticket["assignee"]
+    else:
+        return "Unassigned"
+#print(ticket.get("assignee", "Unassigned"))
 
 def total_duration(durations):
     """Returns the total of the durations as a whole number.
@@ -38,7 +42,8 @@ def total_duration(durations):
     """
     total = 0
     for duration in durations:
-        total = total + duration
+
+        total = total + int(duration)
     return total
 
 

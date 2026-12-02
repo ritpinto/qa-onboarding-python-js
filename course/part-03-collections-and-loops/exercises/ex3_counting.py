@@ -24,14 +24,56 @@ titles_by_priority(tickets)
 
 
 def count_by_status(tickets):
+    """count_by_status(tickets)
+    Returns a dict: each status that appears, and how many tickets have it.
+    Statuses that do not appear are left out.
+
+    count_by_status([
+        {"title": "A", "status": "open", "priority": "low"},
+        {"title": "B", "status": "closed", "priority": "high"},
+        {"title": "C", "status": "open", "priority": "high"},
+    ])
+    ->  {"open": 2, "closed": 1}
+    """
     # TODO: replace the line below. Start with an empty dict.
-    return None
+    dictA = {}
+    for ticket in tickets:
+        status = ticket["status"]
+        
+        if status in dictA:
+            dictA[status] = dictA [status] + 1
+            
+        else:
+            dictA[status] = 1
+
+    return dictA
+
 
 
 def titles_by_priority(tickets):
+    """titles_by_priority(tickets)
+    Returns a dict: each priority that appears, and the list of titles with it,
+    in the order they came.
+
+    titles_by_priority(the same list)
+    ->  {"low": ["A"], "high": ["B", "C"]}
+"""
     # TODO: replace the line below. The value for each key is a list you append to
     # (pattern 4 in the lesson).
-    return None
+    dictB = {}
+    for ticket in tickets:
+        priority = ticket["priority"]
+        title = ticket["title"]
+        
+        if priority in dictB:
+            dictB[priority].append(title)
+            
+        else:
+            title_list = []
+            title_list.append(title)
+            dictB[priority] = title_list
+         
+    return dictB
 
 
 # Try your functions.
