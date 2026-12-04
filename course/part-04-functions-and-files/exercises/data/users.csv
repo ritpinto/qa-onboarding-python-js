@@ -1,0 +1,6 @@
+username,name,role,active
+admin,Ana Admin,admin,yes
+tester,Tiago Tester,tester,yes
+maria,Maria Santos,tester,yes
+joao,Joao Costa,tester,no
+rita,Rita Lopes,viewer,yes

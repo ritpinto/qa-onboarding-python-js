@@ -1,0 +1,8 @@
+[
+  {"id": 1, "title": "Login fails with valid password", "status": "open", "priority": "critical", "assignee_id": 2},
+  {"id": 2, "title": "Cart total ignores discount code", "status": "in_progress", "priority": "high", "assignee_id": 2},
+  {"id": 3, "title": "Search returns no results for accents", "status": "open", "priority": "medium", "assignee_id": null},
+  {"id": 4, "title": "Checkout button overlaps footer", "status": "resolved", "priority": "low", "assignee_id": 3},
+  {"id": 5, "title": "Order email shows wrong currency", "status": "closed", "priority": "medium", "assignee_id": 3},
+  {"id": 6, "title": "Password reset link expires at once", "status": "open", "priority": "high", "assignee_id": null}
+]
