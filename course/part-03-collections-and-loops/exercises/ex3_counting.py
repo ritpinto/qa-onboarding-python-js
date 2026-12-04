@@ -36,17 +36,17 @@ def count_by_status(tickets):
     ->  {"open": 2, "closed": 1}
     """
     # TODO: replace the line below. Start with an empty dict.
-    dictA = {}
+    result = {}
     for ticket in tickets:
         status = ticket["status"]
         
-        if status in dictA:
-            dictA[status] = dictA [status] + 1
+        if status in result:
+            result[status] = result [status] + 1
             
         else:
-            dictA[status] = 1
+            result[status] = 1
 
-    return dictA
+    return result
 
 
 
@@ -60,20 +60,20 @@ def titles_by_priority(tickets):
 """
     # TODO: replace the line below. The value for each key is a list you append to
     # (pattern 4 in the lesson).
-    dictB = {}
+    result = {}
     for ticket in tickets:
         priority = ticket["priority"]
         title = ticket["title"]
         
-        if priority in dictB:
-            dictB[priority].append(title)
+        if priority in result:
+            result[priority].append(title)
             
         else:
             title_list = []
             title_list.append(title)
-            dictB[priority] = title_list
+            result[priority] = title_list
          
-    return dictB
+    return result
 
 
 # Try your functions.

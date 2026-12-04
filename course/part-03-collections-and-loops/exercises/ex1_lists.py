@@ -31,14 +31,14 @@ def count_failures(status_codes):
 
 def average_time(times_ms):
     # TODO: replace the line below. Add the times up in a loop, then divide.
-    each_value = 0
+    total_time = 0
     item_in_list = 0
     
-    for code in times_ms:
-        each_value = each_value + code
+    for time_ms in times_ms:
+        total_time = total_time + time_ms
         item_in_list = item_in_list + 1
         
-    average = round(each_value / item_in_list, 1)
+    average = round(total_time / item_in_list, 1)
     return average
 
 

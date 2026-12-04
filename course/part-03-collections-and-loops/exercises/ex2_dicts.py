@@ -44,11 +44,11 @@ def assign(ticket, user_id):
 
 def unassigned_titles(tickets):
     # TODO: replace the line below
-    title = []
+    titles = []
     for ticket in tickets:
         if ticket["assignee_id"] == None:
-            title.append(ticket["title"])
-    return title
+            titles.append(ticket["title"])
+    return titles
 
 
 # Try your functions.
