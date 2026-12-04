@@ -39,13 +39,53 @@ from pathlib import Path
 
 
 def count_levels(lines):
+    """count_levels(lines)
+    Takes a list of log lines. Returns a dict with how many lines have each level.
+    Levels that do not appear are left out.
+    count_levels(the list above)  ->  {"INFO": 2, "ERROR": 1}"""
     # TODO: replace the line below
-    return None
+   
+    dictA = {}
+    #level_list = ["INFO", "WARNING", "ERROR"]
+    for line in lines:
+        parts = line.split(" | ")
+        #print(parts)
+        if line.strip() != "":
+            level = parts[1]
+            
+            if level in dictA:
+                dictA[level] = dictA[level] + 1
+            else:
+                dictA[level] = 1
+        
+    return dictA
 
 
 def count_error_types(lines):
     # TODO: replace the line below
-    return None
+    """count_error_types(lines)
+    Returns a dict counting the name (third part) of the lines whose level
+    (second part) is ERROR. The word ERROR somewhere else in a line, as in the
+    third line above, does not make it an ERROR line.
+    count_error_types(the list above)  ->  {"TimeoutError": 1}"""
+    
+    dictNames = {}
+    for line in lines:
+            parts = line.split(" | ")
+            
+            if line.strip() != "":
+                level = parts[1]
+                
+                if level == ("ERROR"):
+                    name = parts[2]
+                
+                    if name in dictNames:
+                        dictNames[name] = dictNames[name] + 1
+                    
+                    else:
+                        dictNames[name] = 1
+               
+    return dictNames 
 
 
 # These two lines read the log file into a list of lines. They are written for you;
@@ -55,6 +95,12 @@ lines = log_path.read_text().splitlines()
 
 print(f"Read {len(lines)} lines")
 print(count_levels(lines))
+print(count_error_types(lines))
 
 # TODO: call count_error_types(lines) and print each error type with its count,
 # in alphabetical order, in the form  DiskError: 3
+
+#print(count_error_types.isalnum(lines))
+errors = count_error_types(lines)
+for name in sorted(errors):
+    print(f"{name}: {errors[name]}")

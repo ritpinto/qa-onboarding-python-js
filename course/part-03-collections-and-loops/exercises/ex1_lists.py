@@ -15,20 +15,31 @@ average_time(times_ms)
     average_time([120, 340, 95])  ->  185.0
 """
 
-
 def failed_codes(status_codes):
-    # TODO: replace the line below. Start with an empty list and append to it in a loop.
-    return None
-
+    result = []
+    for code in status_codes:
+        if code >= 400:
+            result.append(code)
+    return result 
 
 def count_failures(status_codes):
-    # TODO: replace the line below
-    return None
-
+    total = 0
+    for code in status_codes:
+        if code >= 400:
+            total = total +1
+    return total #len(failed_codes(status_codes))
 
 def average_time(times_ms):
     # TODO: replace the line below. Add the times up in a loop, then divide.
-    return None
+    total_time = 0
+    item_in_list = 0
+    
+    for time_ms in times_ms:
+        total_time = total_time + time_ms
+        item_in_list = item_in_list + 1
+        
+    average = round(total_time / item_in_list, 1)
+    return average
 
 
 # Try your functions.

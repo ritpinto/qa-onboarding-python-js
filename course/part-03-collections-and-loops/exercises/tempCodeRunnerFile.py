@@ -1,0 +1,1 @@
+uv run python course/part-03-collections-and-loops/exercises/ex4_fix_the_bugs.py
