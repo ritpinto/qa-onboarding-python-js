@@ -23,11 +23,33 @@ from pathlib import Path
 
 DATA_FOLDER = Path(__file__).parent / "data"
 
+
 # TODO: write read_users, active_usernames and write_users
+def read_users(path):
+    with open(path, newline="") as file:
+        rows = list(csv.DictReader(file))
+    return rows
+
+
+def active_usernames(path, role):
+    result = []
+    users = read_users(path)
+    for user in users:
+        if user["role"] == role:
+            if user["active"] == "yes":
+                result.append(user["username"])
+    return result
+
+
+def write_users(users, path):
+    with open(path, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=["username", "name", "role", "active"])
+        writer.writeheader()
+        writer.writerows(users)
 
 
 # When your functions exist, remove the "# " from the start of the lines below and run
 # this file. They run only when you run the file, not when the checks import it.
-# if __name__ == "__main__":
-#     print(read_users(DATA_FOLDER / "users.csv")[0])
-#     print(active_usernames(DATA_FOLDER / "users.csv", "tester"))
+if __name__ == "__main__":
+    print(read_users(DATA_FOLDER / "users.csv")[0])
+    print(active_usernames(DATA_FOLDER / "users.csv", "tester"))
