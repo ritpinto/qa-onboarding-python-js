@@ -1,0 +1,12 @@
+{
+  "id": "7",
+  "project_id": 1,
+  "title": "Product images load slowly",
+  "description": "Largest image is 4 MB.",
+  "status": "in_progress",
+  "priority": "medium",
+  "assignee_id": "tester",
+  "reporter_id": 2,
+  "created_at": "2026-01-07T09:00:00",
+  "updated_at": "2026-01-07T09:00:00"
+}
