@@ -24,21 +24,17 @@ from pathlib import Path
 
 DATA_FOLDER = Path(__file__).parent / "data"
 
-# TODO: write save_tickets, load_tickets and open_ticket_titles
-
 
 def save_tickets(tickets, path):
     path.write_text(json.dumps(tickets, indent=2))
 
 
 def load_tickets(path):
-    # loaded = []
     loaded = json.loads(path.read_text())
     return loaded
 
 
 def open_ticket_titles(path):
-    # tickets = []
     tickets = load_tickets(path)
     titles = []
     for ticket in tickets:

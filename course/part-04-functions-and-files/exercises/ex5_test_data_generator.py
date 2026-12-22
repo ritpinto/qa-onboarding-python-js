@@ -42,11 +42,9 @@ from pathlib import Path
 OUTPUT_FOLDER = Path(__file__).parent / "output"
 
 
-# TODO: import from part4_tools (imports belong at the top, with the others)
 from part4_tools import make_title, pick_priority, PRIORITIES
 
 
-# TODO: write generate_tickets, write_json, write_csv and main
 def generate_tickets(count):
     tickets = []
     for number in range(1, count + 1):
@@ -75,7 +73,6 @@ def write_csv(tickets, path):
         writer.writerows(tickets)
 
 
-# TODO: call main() only when this file is run directly
 def main(folder=OUTPUT_FOLDER):
     folder.mkdir(exist_ok=True)
     tickets = generate_tickets(20)

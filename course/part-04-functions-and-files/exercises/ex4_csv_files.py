@@ -24,7 +24,6 @@ from pathlib import Path
 DATA_FOLDER = Path(__file__).parent / "data"
 
 
-# TODO: write read_users, active_usernames and write_users
 def read_users(path):
     with open(path, newline="") as file:
         rows = list(csv.DictReader(file))

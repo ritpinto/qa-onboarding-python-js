@@ -21,11 +21,9 @@ priority_counts(count)
     priority_counts(2)  ->  {"low": 1, "medium": 1}
 """
 
-# TODO: import from part4_tools
 from part4_tools import make_title, pick_priority, PRIORITIES
 
 
-# TODO: write make_titles, is_known_priority and priority_counts
 titles = []
 
 
@@ -37,10 +35,7 @@ def make_titles(count):
 
 
 def is_known_priority(priority):
-    if priority in PRIORITIES:
-        return True
-    else:
-        return False
+    return priority in PRIORITIES
 
 
 def priority_counts(count):
